@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venkateswararao Ganguru</title>
+<meta name="description" content="Venkateswararao Ganguru — Senior AI/ML Engineer specializing in Generative AI, Agentic AI, RAG, fraud detection, recommendations, and MLOps. Based in Frisco, TX.">
+<meta property="og:title" content="Venkateswararao Ganguru — Senior AI/ML Engineer">
+<meta property="og:description" content="Generative AI & Agentic AI · RAG · LLM evaluation · Fraud detection · Recommendations · MLOps">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://venkateswararaoganguru-hue.github.io/">
+<link rel="icon" href="assets/profile.jpg">
+<style>
+:root{
+  --bg:#0b0f14; --bg-soft:#10161e; --card:#111922; --text:#eef3f7; --muted:#9fb0c0;
+  --line:#22303f; --accent:#2dd4a7; --accent-ink:#06281e; --pill:#16222e;
+  --btn-bg:#f2f6f9; --btn-ink:#0b0f14; --shadow:0 24px 60px rgba(0,0,0,.45);
+}
+html[data-theme="light"]{
+  --bg:#eef6f1; --bg-soft:#f7fbf8; --card:#ffffff; --text:#10233a; --muted:#52677c;
+  --line:#cfddd5; --accent:#0b8f6d; --accent-ink:#ffffff; --pill:#ffffff;
+  --btn-bg:#10233a; --btn-ink:#ffffff; --shadow:0 24px 50px rgba(16,35,58,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,ui-sans-system,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0}
+.brand{font-weight:700;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.navlinks{display:flex;align-items:center;gap:26px}
+.navlinks a{color:var(--muted);text-decoration:none;font-size:15px}
+.navlinks a:hover{color:var(--text)}
+#themeToggle{background:var(--pill);color:var(--text);border:1px solid var(--line);
+  border-radius:999px;width:40px;height:40px;cursor:pointer;font-size:17px;line-height:1}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:84px 0 76px}
+.portrait{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--line)}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12.5px;font-weight:700;color:var(--accent);margin:22px 0 14px}
+h1{font-size:clamp(40px,5.4vw,64px);line-height:1.06;letter-spacing:-.03em;margin:0 0 22px}
+.lede{color:var(--muted);font-size:19px;max-width:36em;margin:0 0 30px}
+.lede strong{color:var(--text)}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15.5px}
+.btn.primary{background:var(--btn-bg);color:var(--btn-ink)}
+.btn.ghost{border:1px solid var(--line);color:var(--text);background:transparent}
+.btn:hover{opacity:.88}
+.preview{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.preview:hover{border-color:var(--accent)}
+.browserbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.dot{width:11px;height:11px;border-radius:50%}
+.urlbar{margin-left:10px;flex:1;background:var(--bg-soft);border:1px solid var(--line);border-radius:8px;
+  padding:4px 12px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.preview-body{padding:22px}
+.preview-body h3{margin:0 0 6px;font-size:19px;letter-spacing:-.01em}
+.preview-body p{margin:0 0 16px;color:var(--muted);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.08em;
+  padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+.score{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:700}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;letter-spacing:.09em}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+/* sections */
+section{border-top:1px solid var(--line);padding:76px 0}
+.grid{display:grid;grid-template-columns:300px 1fr;gap:56px}
+.sec-head h2{font-size:34px;letter-spacing:-.025em;margin:0 0 12px}
+.sec-head p{color:var(--muted);margin:0}
+.row{padding:26px 0;border-bottom:1px solid var(--line)}
+.row:first-child{padding-top:4px}
+.row:last-child{border-bottom:none}
+.row h3{margin:0 0 8px;font-size:21px;letter-spacing:-.015em}
+.row p{color:var(--muted);margin:0 0 16px;max-width:46em}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid var(--line);background:var(--pill);border-radius:999px;
+  padding:4px 13px;font-size:13px;color:var(--muted)}
+/* history */
+.when{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.org{color:var(--muted);margin:-4px 0 10px;font-size:15.5px}
+/* projects */
+.group-label{text-transform:uppercase;letter-spacing:.15em;font-size:12.5px;font-weight:700;
+  color:var(--muted);margin:34px 0 8px}
+.group-label:first-child{margin-top:0}
+.project{display:grid;grid-template-columns:150px 1fr auto;gap:18px;align-items:start;
+  padding:20px 16px;margin:0 -16px;border-radius:14px;text-decoration:none}
+.project:hover{background:var(--bg-soft)}
+.project h3{margin:2px 0 6px;font-size:19px;letter-spacing:-.015em}
+.project p{margin:0;color:var(--muted);font-size:15.5px;max-width:44em}
+.project .domain{color:var(--muted);font-size:13.5px;white-space:nowrap;padding-top:6px}
+.note{color:var(--muted);font-size:15px}
+/* about / contact */
+.about p{color:var(--muted);max-width:46em}
+.about p strong{color:var(--text)}
+.contact-links{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
+.contact-links a{text-decoration:none;color:var(--muted)}
+.contact-links a:hover{color:var(--text)}
+.contact-links b{color:var(--text);display:inline-block;min-width:92px}
+form{display:grid;gap:16px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{font-size:14px;font-weight:600;display:grid;gap:7px}
+input,textarea{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  color:var(--text);padding:13px 15px;font:inherit;font-size:15.5px;width:100%}
+textarea{min-height:150px;resize:vertical}
+button.submit{justify-self:start;background:var(--btn-bg);color:var(--btn-ink);border:none;
+  border-radius:999px;padding:13px 30px;font:inherit;font-weight:700;font-size:15.5px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:30px 0 42px;color:var(--muted);font-size:14.5px}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a{color:var(--muted);text-decoration:none}
+.foot a:hover{color:var(--text)}
+@media (max-width:900px){
+  .hero,.grid{grid-template-columns:1fr;gap:36px}
+  .hero{padding:56px 0}
+  section{padding:56px 0}
+  .navlinks a{display:none}
+  .project{grid-template-columns:1fr;gap:6px}
+  .project .domain{padding-top:0}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#top">Venkateswararao Ganguru</a>
+      <div class="navlinks">
+        <a href="#expertise">Expertise</a>
+        <a href="#history">History</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">☀️</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div>
+      <img class="portrait" src="assets/profile.jpg" alt="Portrait of Venkateswararao Ganguru">
+      <p class="eyebrow">Senior AI/ML Engineer · Generative AI &amp; Agentic AI</p>
+      <h1>Enterprise AI systems, from retrieval to production.</h1>
+      <p class="lede">8+ years building <strong>RAG assistants, agentic workflows, fraud
+      detection, and recommendation systems</strong> across healthcare, financial
+      services, and e-commerce — currently a Senior AI/ML Engineer at
+      <strong>Maximus</strong> in Frisco, TX, working on an enterprise Agentic AI
+      virtual assistant for health &amp; human services.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">View projects</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/venkateswararao-ganguru-727536327/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/venkateswararaoganguru-hue" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <a class="preview" href="https://github.com/venkateswararaoganguru-hue/agentic-ai-workflow-orchestrator" target="_blank" rel="noopener">
+      <div class="browserbar">
+        <span class="dot" style="background:#ff5f57"></span>
+        <span class="dot" style="background:#febc2e"></span>
+        <span class="dot" style="background:#28c840"></span>
+        <span class="urlbar">github.com/venkateswararaoganguru-hue/agentic-ai-workflow-orchestrator</span>
+      </div>
+      <div class="preview-body">
+        <span class="status">LIVE · 18 TESTS PASSING</span>
+        <h3 style="margin-top:10px">Agentic AI Workflow Orchestrator</h3>
+        <p>Multi-step planner, typed tool calling, human-approval gates, RBAC,
+        PII redaction, prompt-injection blocking, and a full audit log.
+        Sample run on synthetic policy data:</p>
+        <table>
+          <tr><th>Step</th><th>Tool</th><th>Result</th></tr>
+          <tr><td>1 · Route</td><td>planner</td><td class="score">policy_qa</td></tr>
+          <tr><td>2 · Retrieve</td><td>knowledge_search</td><td class="score">[POL-002 §3.4]</td></tr>
+          <tr><td>3 · Guard</td><td>injection + PII check</td><td class="score">passed</td></tr>
+          <tr><td>4 · Answer</td><td>cited response</td><td class="score">grounded</td></tr>
+        </table>
+      </div>
+    </a>
+  </div>
+
+  <!-- Expertise -->
+  <section id="expertise">
+    <div class="grid">
+      <div class="sec-head">
+        <h2>Expertise</h2>
+        <p>Three areas, one thread: AI that is grounded, evaluated, and safe to run in production.</p>
+      </div>
+      <div>
+        <div class="row">
+          <h3>Generative &amp; Agentic AI</h3>
+          <p>Enterprise RAG assistants and multi-step agent workflows: hybrid
+          retrieval (BM25 + dense), semantic chunking, cross-encoder reranking,
+          query rewriting, citation-based answers, tool calling, and
+          conversational context — with LangSmith and golden-dataset evaluation
+          for grounding, hallucination detection, and tool-call accuracy.</p>
+          <div class="pills">
+            <span class="pill">LangChain</span><span class="pill">LangSmith</span>
+            <span class="pill">RAG</span><span class="pill">Hybrid Search</span>
+            <span class="pill">Pinecone</span><span class="pill">OpenSearch</span>
+            <span class="pill">Azure OpenAI</span><span class="pill">Amazon Bedrock</span>
+          </div>
+        </div>
+        <div class="row">
+          <h3>Machine Learning Systems</h3>
+          <p>Predictive models that ship: fraud detection under severe class
+          imbalance, anomaly detection, collaborative filtering and
+          learning-to-rank for search and recommendations, explainability for
+          investigators, and A/B testing to prove impact.</p>
+          <div class="pills">
+            <span class="pill">Python</span><span class="pill">Scikit-learn</span>
+            <span class="pill">XGBoost</span><span class="pill">Isolation Forest</span>
+            <span class="pill">SHAP</span><span class="pill">NDCG / MRR</span>
+            <span class="pill">PySpark</span><span class="pill">SQL</span>
+          </div>
+        </div>
+        <div class="row">
+          <h3>Cloud, MLOps &amp; Governance</h3>
+          <p>Scalable data pipelines and secure deployment on AWS and Azure:
+          containerized FastAPI microservices on Kubernetes, Terraform, CI/CD,
+          experiment tracking, drift monitoring, and retraining — governed by
+          RBAC, document-level authorization, PII redaction, and audit logging.</p>
+          <div class="pills">
+            <span class="pill">AWS</span><span class="pill">Azure</span>
+            <span class="pill">Databricks</span><span class="pill">MLflow</span>
+            <span class="pill">Docker</span><span class="pill">Kubernetes / AKS</span>
+            <span class="pill">Terraform</span><span class="pill">FastAPI</span>
+            <span class="pill">Kafka</span><span class="pill">Airflow</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- History -->
+  <section id="history">
+    <div class="grid">
+      <div class="sec-head">
+        <h2>Career history</h2>
+        <p>From Python development and data science to machine learning,
+        generative AI, and agentic systems — approximately 25% better retrieval
+        accuracy and 40% faster query resolution in the current role.</p>
+      </div>
+      <div>
+        <div class="row">
+          <div class="when">Nov 2024 — Present</div>
+          <h3>Senior AI/ML Engineer</h3>
+          <p class="org">Maximus · Frisco, TX</p>
+          <p>Enterprise Agentic AI Virtual Assistant for health &amp; human
+          services: end-to-end RAG over Confluence, SharePoint, ServiceNow, and
+          S3 with hybrid search, reranking, cited answers, multi-step LangChain
+          agent workflows, LLM evaluation, and document-level authorization.
+          Approximately 25% better retrieval accuracy and 40% faster employee
+          query resolution.</p>
+          <div class="pills">
+            <span class="pill">Agentic AI</span><span class="pill">RAG</span>
+            <span class="pill">LangChain</span><span class="pill">FastAPI</span>
+            <span class="pill">Azure AKS</span><span class="pill">Prometheus / Grafana</span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="when">Jul 2022 — Aug 2024</div>
+          <h3>AI/ML Engineer</h3>
+          <p class="org">Capgemini · Client: SEI Investments</p>
+          <p>Transaction Fraud Detection &amp; Risk Analytics Platform over 10M+
+          records with fraud under 1%: PySpark/Databricks/Delta Lake pipelines,
+          XGBoost classification, Isolation Forest anomaly detection, SHAP
+          explainability, FastAPI scoring on AKS, MLflow tracking, and drift
+          monitoring. Approximately 35% faster investigator reviews.</p>
+          <div class="pills">
+            <span class="pill">Fraud Detection</span><span class="pill">XGBoost</span>
+            <span class="pill">PySpark</span><span class="pill">Databricks</span>
+            <span class="pill">MLflow</span><span class="pill">Azure ML</span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="when">Oct 2020 — Jun 2022</div>
+          <h3>Data Scientist</h3>
+          <p class="org">Tredence · India</p>
+          <p>E-commerce personalized search and recommendations:
+          collaborative filtering with cold-start handling, XGBoost
+          learning-to-rank, Elasticsearch relevance tuning, NDCG/MRR evaluation,
+          and A/B testing. Approximately 15% higher click-through rate;
+          processing cut from 24 hours to under 3 hours.</p>
+          <div class="pills">
+            <span class="pill">Recommendations</span><span class="pill">Learning-to-Rank</span>
+            <span class="pill">AWS Glue</span><span class="pill">Redshift</span>
+            <span class="pill">Elasticsearch</span><span class="pill">A/B Testing</span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="when">May 2018 — Sep 2020</div>
+          <h3>Python Developer</h3>
+          <p class="org">Celebal Technologies · India</p>
+          <p>Python automation, reusable ETL, and Flask REST APIs that replaced
+          manual reporting (days to under one hour), plus K-Means segmentation,
+          campaign-response classification, and ARIMA forecasting.</p>
+          <div class="pills">
+            <span class="pill">Python</span><span class="pill">Flask</span>
+            <span class="pill">ETL</span><span class="pill">Scikit-learn</span>
+            <span class="pill">PostgreSQL</span><span class="pill">Tableau</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="grid">
+      <div class="sec-head">
+        <h2>Projects</h2>
+        <p>Working, tested portfolio implementations on synthetic data,
+        demonstrating the architectures above. Full code on
+        <a href="https://github.com/venkateswararaoganguru-hue" target="_blank" rel="noopener">GitHub</a>.</p>
+      </div>
+      <div>
+        <p class="group-label">Generative &amp; Agentic AI</p>
+        <a class="project" href="https://github.com/venkateswararaoganguru-hue/enterprise-ai-rag-assistant" target="_blank" rel="noopener">
+          <span class="status">LIVE · 4 TESTS</span>
+          <span><h3>Enterprise AI RAG Assistant</h3>
+          <p>Ingestion, chunking, embeddings, Pinecone retrieval, and cited LLM
+          answers with FastAPI + Streamlit and retrieval evaluation.</p></span>
+          <span class="domain">github.com ↗</span>
+        </a>
+        <a class="project" href="https://github.com/venkateswararaoganguru-hue/agentic-ai-workflow-orchestrator" target="_blank" rel="noopener">
+          <span class="status">LIVE · 18 TESTS</span>
+          <span><h3>Agentic AI Workflow Orchestrator</h3>
+          <p>Multi-step planner, typed tool calling, human-approval gates, RBAC,
+          PII redaction, prompt-injection blocking, and audit logging.</p></span>
+          <span class="domain">github.com ↗</span>
+        </a>
+        <a class="project" href="https://github.com/venkateswararaoganguru-hue/llm-evaluation-guardrails" target="_blank" rel="noopener">
+          <span class="status">LIVE · 25 TESTS</span>
+          <span><h3>LLM Evaluation &amp; Guardrails</h3>
+          <p>Golden-dataset RAG evaluation, grounding and citation checks,
+          unsupported-claim flags, PII redaction, and a regression gate.</p></span>
+          <span class="domain">github.com ↗</span>
+        </a>
+
+        <p class="group-label">Machine Learning Systems</p>
+        <a class="project" href="https://github.com/venkateswararaoganguru-hue/transaction-fraud-detection-platform" target="_blank" rel="noopener">
+          <span class="status">LIVE · 13 TESTS</span>
+          <span><h3>Transaction Fraud Detection Platform</h3>
+          <p>Imbalanced classification (~1% fraud) with anomaly detection,
+          threshold tuning, explainable risk scores, and a FastAPI scoring API.
+          Synthetic PR-AUC 0.57 vs 0.014 baseline.</p></span>
+          <span class="domain">github.com ↗</span>
+        </a>
+        <a class="project" href="https://github.com/venkateswararaoganguru-hue/ecommerce-search-recommendations" target="_blank" rel="noopener">
+          <span class="status">LIVE · 17 TESTS</span>
+          <span><h3>E-Commerce Search &amp; Recommendations</h3>
+          <p>Collaborative filtering with cold-start fallback, BM25 +
+          learning-to-rank search, NDCG/MRR evaluation, and A/B test analysis.</p></span>
+          <span class="domain">github.com ↗</span>
+        </a>
+
+        <p class="group-label">MLOps</p>
+        <a class="project" href="https://github.com/venkateswararaoganguru-hue/mlops-drift-monitoring" target="_blank" rel="noopener">
+          <span class="status">LIVE · 19 TESTS</span>
+          <span><h3>MLOps Drift Monitoring</h3>
+          <p>Data validation, experiment tracking, versioned model registry,
+          PSI/KS drift detection with retraining triggers, and Prometheus-style
+          metrics.</p></span>
+          <span class="domain">github.com ↗</span>
+        </a>
+        <p class="note">Portfolio implementations use synthetic data only — no employer
+        code or customer data. Each README documents architecture, quickstart,
+        and reproducible evaluation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="grid">
+      <div class="sec-head"><h2>About</h2></div>
+      <div class="about">
+        <p>I'm a Senior AI/ML Engineer based in <strong>Frisco, Texas</strong>,
+        currently building an enterprise agentic AI / RAG assistant at
+        <strong>Maximus</strong> for health &amp; human services programs. My
+        focus is the part of AI that has to be right: grounded retrieval,
+        measured evaluation, access control, and monitoring — so systems stay
+        trustworthy after launch, not just in a demo.</p>
+        <p>Previously I built fraud detection for <strong>SEI Investments</strong>
+        at Capgemini and search/recommendation systems at
+        <strong>Tredence</strong>, after starting in Python development and data
+        science at Celebal Technologies. I hold an <strong>M.S. in Computer
+        Science from Rivier University</strong>, mentor junior engineers on RAG
+        and production deployment, and I'm open to Senior AI/ML, Generative AI,
+        and Agentic AI roles — including contract opportunities. More on
+        <a href="https://www.linkedin.com/in/venkateswararao-ganguru-727536327/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="grid">
+      <div class="sec-head">
+        <h2>Contact</h2>
+        <p>Open to Senior AI/ML, Generative AI, and Agentic AI opportunities.
+        The fastest way to reach me is LinkedIn or email.</p>
+        <ul class="contact-links">
+          <li><b>Email</b> <a href="mailto:venkateswararaoganguru3@gmail.com">venkateswararaoganguru3@gmail.com</a></li>
+          <li><b>LinkedIn</b> <a href="https://www.linkedin.com/in/venkateswararao-ganguru-727536327/" target="_blank" rel="noopener">linkedin.com/in/venkateswararao-ganguru-727536327</a></li>
+          <li><b>GitHub</b> <a href="https://github.com/venkateswararaoganguru-hue" target="_blank" rel="noopener">github.com/venkateswararaoganguru-hue</a></li>
+          <li><b>Location</b> Frisco, TX</li>
+        </ul>
+      </div>
+      <form id="contactForm">
+        <div class="form-row">
+          <label>Name
+            <input name="name" type="text" autocomplete="name" required placeholder="Your name">
+          </label>
+          <label>Email
+            <input name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+          </label>
+        </div>
+        <label>Message
+          <textarea name="message" required placeholder="Tell me about the role or project…"></textarea>
+        </label>
+        <button class="submit" type="submit">Send via email</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Venkateswararao Ganguru</span>
+    <span>
+      <a href="https://github.com/venkateswararaoganguru-hue" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="#projects">Projects</a> ·
+      <a href="https://www.linkedin.com/in/venkateswararao-ganguru-727536327/" target="_blank" rel="noopener">LinkedIn</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+// Theme toggle (dark default, like the reference; choice remembered)
+(function () {
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem("theme"); } catch (e) {}
+  if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+  var btn = document.getElementById("themeToggle");
+  function icon() { btn.textContent = root.getAttribute("data-theme") === "dark" ? "☀️" : "🌙"; }
+  icon();
+  btn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    icon();
+  });
+})();
+
+// Contact form: no backend on GitHub Pages, so compose an email instead.
+document.getElementById("contactForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var f = new FormData(e.target);
+  var subject = encodeURIComponent("Website contact from " + f.get("name"));
+  var body = encodeURIComponent(f.get("message") + "\n\n— " + f.get("name") + " (" + f.get("email") + ")");
+  window.location.href = "mailto:venkateswararaoganguru3@gmail.com?subject=" + subject + "&body=" + body;
+});
+</script>
+</body>
+</html>
